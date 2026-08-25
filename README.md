@@ -276,5 +276,5 @@ data/
 ## 联络方式
 
 - **邮箱**：`xplan2026@163.com`
-- **GitHub**：`github.com/xplan2026territory`
+- **GitHub**：`github.com/xplan2026/territory`
 - **官网**：[Mirage-Studio](https://mirage.cc.cd) （Cloudflare Pages 部署）
