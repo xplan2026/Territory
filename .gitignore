@@ -1,25 +1,2 @@
-# .gitignore
-
-# 环境文件
 .env
-
-# Node.js
-node_modules/
-
-# Python
-__pycache__/
-pip-log.txt
-*.py[cod]
-
-# VS Code
-.vscode/
-
-# JetBrains IDEs
-.idea/
-*.iml
-
-# macOS
-.DS_Store
-
-# Windows
-Thumbs.db
+.env.example
