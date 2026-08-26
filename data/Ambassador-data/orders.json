@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ord-1787612415688-3r1zy0",
+    "conversation_id": "cv-1787612415673-7e4l9p",
+    "contact_id": "ct-1787612415665-kkpmax",
+    "customer_name": "张总",
+    "contact": "zhang@example.com",
+    "project_type": "全案合作",
+    "description": "标准部署 + 定制 Agent，含小说/歌曲/MV 完整链路",
+    "budget": "¥2万",
+    "expected_at": "2 个月",
+    "price_quote": "¥6,999 起",
+    "status": "negotiating",
+    "created_at": "2026-08-24T23:00:15.688Z",
+    "updated_at": "2026-08-24T23:00:15.688Z"
+  }
+]

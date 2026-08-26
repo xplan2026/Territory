@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ct-1787612415661-a6hwwa",
+    "name": "李默",
+    "entity_type": "human",
+    "identity": "agent:lee-mo",
+    "handles": "[\"email:limo@example.com\",\"github:lee-mo\"]",
+    "relationship": "老朋友",
+    "summary": "AI 自媒体创作者，关注 Agent 协作与 AIGC 工具链。2026 年 5 月在 AI 社区相识，聊过《幻觉》小说与歌曲项目，对标准部署方案（¥1,999）有意向。",
+    "notes": "下次可推进维护方案（¥299/月）",
+    "tags": "[\"老朋友\",\"创作者\",\"潜在客户\"]",
+    "first_seen_at": "2026-08-24T23:00:15.660Z",
+    "last_contact_at": "2026-08-24T23:00:15.660Z",
+    "interaction_count": 0,
+    "status": "active"
+  },
+  {
+    "id": "ct-1787612415663-zqswte",
+    "name": "陈晓",
+    "entity_type": "human",
+    "identity": "email:chenxiao@example.com",
+    "handles": "[\"wechat:chenxiao_ai\"]",
+    "relationship": "新朋友",
+    "summary": "",
+    "notes": "从 AI 社区分享会引流",
+    "tags": "[\"AI 社区\",\"新朋友\"]",
+    "first_seen_at": "2026-08-24T23:00:15.663Z",
+    "last_contact_at": "2026-08-24T23:00:15.663Z",
+    "interaction_count": 0,
+    "status": "active"
+  },
+  {
+    "id": "ct-1787612415665-kkpmax",
+    "name": "张总",
+    "entity_type": "human",
+    "identity": "email:zhang@example.com",
+    "handles": "[\"phone:138****1234\"]",
+    "relationship": "客户",
+    "summary": "某 MCN 机构负责人，咨询过全案合作（¥6,999 起）。倾向「标准部署 + 定制 Agent」，预算 1–2 万。",
+    "notes": "关注交付周期与数据迁移",
+    "tags": "[\"潜在客户\",\"MCN\"]",
+    "first_seen_at": "2026-08-24T23:00:15.665Z",
+    "last_contact_at": "2026-08-24T23:00:15.665Z",
+    "interaction_count": 0,
+    "status": "active"
+  },
+  {
+    "id": "ct-1787612415666-179nzw",
+    "name": "AI 创造者社区",
+    "entity_type": "org",
+    "identity": "agent:ai-community",
+    "handles": "[\"uri:https://community.example.com\"]",
+    "relationship": "合作伙伴",
+    "summary": "AI 应用开发者社区，计划联合举办线上分享会（Mirage-Studio 案例分享）。",
+    "notes": "",
+    "tags": "[\"合作伙伴\",\"社区\"]",
+    "first_seen_at": "2026-08-24T23:00:15.666Z",
+    "last_contact_at": "2026-08-24T23:00:15.666Z",
+    "interaction_count": 0,
+    "status": "active"
+  }
+]

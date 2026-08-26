@@ -1,0 +1,122 @@
+[
+  {
+    "id": "msg-1787612415667-pvw9hb",
+    "conversation_id": "cv-1787612415667-opm3ev",
+    "direction": "in",
+    "content": "你好，我在 AI 社区看到你们的介绍，想了解一下用 Agent 运营工作室是怎么做的？",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-24T23:00:15.667Z"
+  },
+  {
+    "id": "msg-1787612415668-hfkcex",
+    "conversation_id": "cv-1787612415667-opm3ev",
+    "direction": "out",
+    "content": "欢迎！Mirage-Studio 目前由 Xujie 写作、Lemong 音乐、Erhu MV 等多个 Agent 协作，可以从标准部署（¥1,999）开始，也可以定制。",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-24T23:00:15.668Z"
+  },
+  {
+    "id": "msg-1787612415668-312p06",
+    "conversation_id": "cv-1787612415667-opm3ev",
+    "direction": "in",
+    "content": "听起来不错，标准部署包含哪些内容？",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-24T23:00:15.668Z"
+  },
+  {
+    "id": "msg-1787612415669-ijncr8",
+    "conversation_id": "cv-1787612415669-08h1qd",
+    "direction": "in",
+    "content": "最近《幻觉》更新到哪里了？",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-22T23:00:15.673Z"
+  },
+  {
+    "id": "msg-1787612415670-nzweti",
+    "conversation_id": "cv-1787612415669-08h1qd",
+    "direction": "out",
+    "content": "第一卷已完稿，正在推进第二卷，族谱由 Zhupu 管家同步维护。",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-22T23:00:15.673Z"
+  },
+  {
+    "id": "msg-1787612415671-tm2dam",
+    "conversation_id": "cv-1787612415669-08h1qd",
+    "direction": "in",
+    "content": "标准部署 ¥1,999 包含哪些？我自己也有几个 Agent 想串起来。",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-22T23:00:15.673Z"
+  },
+  {
+    "id": "msg-1787612415672-6cug6d",
+    "conversation_id": "cv-1787612415669-08h1qd",
+    "direction": "out",
+    "content": "包含通信层 + 调度编排 + Admin-UI 工作台，可以按你的 Agent 结构定制。",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-22T23:00:15.673Z"
+  },
+  {
+    "id": "msg-1787612415676-mv7n34",
+    "conversation_id": "cv-1787612415673-7e4l9p",
+    "direction": "in",
+    "content": "我们想做一个 AI 工作室全案，包含小说 + 歌曲 + MV 的完整链路。",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-23T23:00:15.690Z"
+  },
+  {
+    "id": "msg-1787612415683-lwqd4f",
+    "conversation_id": "cv-1787612415673-7e4l9p",
+    "direction": "out",
+    "content": "全案 ¥6,999 起，可以按「标准部署 + 定制 Agent」组合，我先记录你的需求。",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-23T23:00:15.690Z"
+  },
+  {
+    "id": "msg-1787612415684-5d963z",
+    "conversation_id": "cv-1787612415673-7e4l9p",
+    "direction": "in",
+    "content": "预算 1–2 万，希望两个月内上线，邮箱 zhang@example.com，电话 138****1234。",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-23T23:00:15.690Z"
+  },
+  {
+    "id": "msg-1787612415691-2mowxz",
+    "conversation_id": "cv-1787612415690-1vadoy",
+    "direction": "in",
+    "content": "想邀请你们在社区做一次 Agent 工作室案例分享，时间大概在 9 月中旬？",
+    "source": "a2a",
+    "llm_success": true,
+    "raw_payload": "",
+    "ts": "2026-08-23T23:00:15.692Z"
+  },
+  {
+    "id": "msg-1787612415691-fqsgs4",
+    "conversation_id": "cv-1787612415690-1vadoy",
+    "direction": "in",
+    "content": "（无法识别的乱码/语音转写片段）",
+    "source": "a2a",
+    "llm_success": false,
+    "raw_payload": "",
+    "ts": "2026-08-23T23:00:15.692Z"
+  }
+]

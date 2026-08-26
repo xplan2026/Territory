@@ -1,0 +1,27 @@
+{
+  "name": "huanjue-website",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "orchestrator": "node orchestrator/index.js",
+    "orchestrator:dev": "node --watch orchestrator/index.js"
+  },
+  "dependencies": {
+    "astro": "^6.4.6",
+    "d3": "^7.9.0",
+    "marked": "^18.0.9",
+    "tailwindcss": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49"
+  },
+  "overrides": {
+    "nanoid": "^5.1.16"
+  }
+}
