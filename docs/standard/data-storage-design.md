@@ -31,14 +31,14 @@ Updated: 2026-08-21 16:15
 data/
 ├── LLMs.txt                    # 全局索引 — 向 LLM 提供数据目录上下文
 │
-├── Lemong-data/                # Lemong Agent 歌曲构建产物（单一信任源）
+├── Lemong-data/                # Music Agent 歌曲构建产物（单一信任源）
 │   └── {歌名}/                 # 每首歌一个独立子目录
 │       ├── {歌名}.mp3          # 生成的歌曲音频
 │       ├── 歌词.md             # 歌词（含结构标注）
 │       ├── 创作背景.md          # 原始创作描述（歌曲立意、歌词设计、音乐方向）
 │       └── prompt.json         # 音乐生成的 prompt 参数
 │
-├── Erhu-data/                  # Erhu Agent MV 构建产物
+├── Erhu-data/                  # Singer Agent MV 构建产物
 │   ├── INDEX.md                # 作品索引
 │   ├── plans/                  # 作品计划文档
 │   │   └── {日期}-{歌名}.md
@@ -57,7 +57,7 @@ data/
 │       ├── 家训.md             # 家训/家族文化
 │       └── export/            # 导出文件目录
 │
-└── XujieWriter-data/           # Xujie Writer Agent 写作构建产物
+└── XujieWriter-data/           # Writer Agent 写作构建产物
     └── {书名}/                 # 每本书一个独立子目录
         ├── 大纲.md             # 卷章大纲、细纲
         ├── 世界观设定.md        # 世界观、规则体系
@@ -242,13 +242,13 @@ XujieWriter-data/
 ### 3.1 创作链路
 
 ```
-小说创作 (Xujie Writer)
+小说创作 (Writer)
     ↓
 族谱同步 (Zhupu Manager)
     ↓
-歌曲创作 (Lemong)
+歌曲创作 (Music)
     ↓
-MV 制作 (Erhu)
+MV 制作 (Singer)
 ```
 
 ### 3.2 数据流向
@@ -314,7 +314,7 @@ data/
 | 文档 | 路径 |
 |------|------|
 | 工作室定位与架构 | `docs/standard/mirage-studio-positioning.md` |
-| Lemong Agent 设计 | `docs/standard/lemong-agent-design.md` |
-| Erhu Agent 设计 | `docs/standard/Erhu-agent设计文档.md` |
+| Music Agent 设计 | `docs/standard/lemong-agent-design.md` |
+| Singer Agent 设计 | `docs/standard/Erhu-agent设计文档.md` |
 | Zhupu Manager Agent 设计 | `docs/standard/zhupu-manager-agent-design.md` |
-| Xujie Writer Agent 设计 | `docs/standard/xujie-writer-agent-design.md` |
+| Writer Agent 设计 | `docs/standard/xujie-writer-agent-design.md` |

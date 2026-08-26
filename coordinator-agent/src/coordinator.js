@@ -85,8 +85,8 @@ export async function executeTask(taskId) {
   const adapter = getAdapter(task.agentId);
   if (!adapter) {
     const msg =
-      task.agentId === 'xujie'
-        ? 'Agent "xujie" 尚无适配器（人控对话式 Agent，调度模式待 S3 定义，见 TODO-调度链路.md）'
+      task.agentId === 'writer'
+        ? 'Agent "writer" 尚无适配器（人控对话式 Agent，调度模式待 S3 定义，见 TODO-调度链路.md）'
         : `Agent "${task.agentId}" 无对应适配器`;
     updateTaskStatus(taskId, TASK_STATES.FAILED, { error: msg });
     return getTask(taskId);
@@ -96,7 +96,7 @@ export async function executeTask(taskId) {
     const result = await adapter.execute(task);
     if (result && result.success) {
       if (result.needsHuman) {
-        // 人控任务（如 Xujie）：落盘成功 → 等待老板确认
+        // 人控任务（如 Writer）：落盘成功 → 等待老板确认
         updateTaskStatus(taskId, TASK_STATES.WAITING, { result });
       } else {
         updateTaskStatus(taskId, TASK_STATES.SUCCESS, { result });
@@ -116,7 +116,7 @@ export async function executeTask(taskId) {
 }
 
 /**
- * 老板确认回写（S3：Xujie 人控任务）
+ * 老板确认回写（S3：Writer 人控任务）
  * 老板在 WebIDE 完成创作后，将任务从 WAITING 回写为 SUCCESS/FAILED
  * @param {string} taskId
  * @param {{success: boolean, result?: object, error?: string}} outcome

@@ -70,39 +70,39 @@ export const api = {
     getQrcode: () => request('/wechat/qrcode', { method: 'POST' }),
   },
 
-  // ---- Xujie Skill API ----
-  xujie: {
-    getSkills: () => request('/xujie/skills'),
+  // ---- Writer Skill API ----
+  writer: {
+    getSkills: () => request('/writer/skills'),
     // 角色档案
-    getCharacters: () => request('/xujie/characters'),
-    getCharacter: (name) => request(`/xujie/characters/${encodeURIComponent(name)}`),
+    getCharacters: () => request('/writer/characters'),
+    getCharacter: (name) => request(`/writer/characters/${encodeURIComponent(name)}`),
     saveCharacter: (name, title, content) =>
-      request('/xujie/characters', { method: 'POST', body: JSON.stringify({ name, title, content }) }),
-    getCharacterTimeline: (name) => request(`/xujie/characters/${encodeURIComponent(name)}/timeline`),
+      request('/writer/characters', { method: 'POST', body: JSON.stringify({ name, title, content }) }),
+    getCharacterTimeline: (name) => request(`/writer/characters/${encodeURIComponent(name)}/timeline`),
     // 大纲
-    getOutline: () => request('/xujie/outline'),
+    getOutline: () => request('/writer/outline'),
     saveOutline: (outline, plan) =>
-      request('/xujie/outline', { method: 'POST', body: JSON.stringify({ outline, plan }) }),
+      request('/writer/outline', { method: 'POST', body: JSON.stringify({ outline, plan }) }),
     // 章节与进度
-    getChapters: () => request('/xujie/chapters'),
-    getChapter: (file) => request(`/xujie/chapters/${encodeURIComponent(file)}`),
+    getChapters: () => request('/writer/chapters'),
+    getChapter: (file) => request(`/writer/chapters/${encodeURIComponent(file)}`),
     // 思想笔记
-    getNotes: () => request('/xujie/notes'),
+    getNotes: () => request('/writer/notes'),
     saveNote: (name, title, content, tags) =>
-      request('/xujie/notes', { method: 'POST', body: JSON.stringify({ name, title, content, tags }) }),
-    deleteNote: (name) => request(`/xujie/notes/${encodeURIComponent(name)}`, { method: 'DELETE' }),
+      request('/writer/notes', { method: 'POST', body: JSON.stringify({ name, title, content, tags }) }),
+    deleteNote: (name) => request(`/writer/notes/${encodeURIComponent(name)}`, { method: 'DELETE' }),
     // 素材
-    getBenchmarks: () => request('/xujie/benchmarks'),
-    getWorldbuilding: () => request('/xujie/worldbuilding'),
-    getTracking: () => request('/xujie/tracking'),
+    getBenchmarks: () => request('/writer/benchmarks'),
+    getWorldbuilding: () => request('/writer/worldbuilding'),
+    getTracking: () => request('/writer/tracking'),
     // 章节修改联动
-    getFeedback: (chapter) => request(`/xujie/feedback${chapter ? `?chapter=${encodeURIComponent(chapter)}` : ''}`),
+    getFeedback: (chapter) => request(`/writer/feedback${chapter ? `?chapter=${encodeURIComponent(chapter)}` : ''}`),
     addFeedback: (chapter, content, dimension) =>
-      request('/xujie/feedback', { method: 'POST', body: JSON.stringify({ chapter, content, dimension }) }),
+      request('/writer/feedback', { method: 'POST', body: JSON.stringify({ chapter, content, dimension }) }),
     setFeedbackStatus: (id, status) =>
-      request(`/xujie/feedback/${id}/status`, { method: 'POST', body: JSON.stringify({ status }) }),
-    getImpact: (q) => request(`/xujie/impact?q=${encodeURIComponent(q)}`),
-    getQuality: () => request('/xujie/quality'),
+      request(`/writer/feedback/${id}/status`, { method: 'POST', body: JSON.stringify({ status }) }),
+    getImpact: (q) => request(`/writer/impact?q=${encodeURIComponent(q)}`),
+    getQuality: () => request('/writer/quality'),
   },
 
   // ---- Ambassador 对外宣传 ----

@@ -26,7 +26,7 @@ export interface Novel {
   totalChapters: number;
 }
 
-// ---- 音乐相关（Lemong Agent 产出） ----
+// ---- 音乐相关（Music Agent 产出） ----
 
 export interface MusicPrompt {
   caption_en: string;
@@ -67,7 +67,7 @@ export interface SongMeta {
   hasBackground: boolean;
 }
 
-// ---- MV 相关（Erhu Agent 产出） ----
+// ---- MV 相关（Singer Agent 产出） ----
 
 export type ErhuStatus = '计划中' | '作曲中' | '生图中' | '渲染中' | '已完成' | '失败';
 

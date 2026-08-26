@@ -52,17 +52,17 @@ export function getProjectIndex(force = false) {
   };
 
   // 歌曲: data/Lemong-data/*/
-  const lemongDir = path.join(DATA_DIR, 'Lemong-data');
-  index.songs = safeList(lemongDir)
+  const musicDir = path.join(DATA_DIR, 'Lemong-data');
+  index.songs = safeList(musicDir)
     .filter((e) => e.isDirectory())
     .map((e) => e.name);
 
   // 小说: data/XujieWriter-data/*/（章节数 = {书}/章节/*.md）
-  const xujieDir = path.join(DATA_DIR, 'XujieWriter-data');
-  index.novels = safeList(xujieDir)
+  const writerDir = path.join(DATA_DIR, 'XujieWriter-data');
+  index.novels = safeList(writerDir)
     .filter((e) => e.isDirectory())
     .map((e) => {
-      const chaptersDir = path.join(xujieDir, e.name, '章节');
+      const chaptersDir = path.join(writerDir, e.name, '章节');
       return { name: e.name, chapters: countMdFiles(chaptersDir) };
     });
 
@@ -74,8 +74,8 @@ export function getProjectIndex(force = false) {
     .map((e) => e.name);
 
   // MV: data/Erhu-data/*/（排除 plans 计划目录）
-  const erhuDir = path.join(DATA_DIR, 'Erhu-data');
-  index.mvs = safeList(erhuDir)
+  const singerDir = path.join(DATA_DIR, 'Erhu-data');
+  index.mvs = safeList(singerDir)
     .filter((e) => e.isDirectory() && e.name !== 'plans')
     .map((e) => e.name);
 

@@ -8,7 +8,7 @@
  *   4. 关键词匹配 (最终兜底) — 离线可用
  *
  * 输入: "帮我写一首关于夏天的民谣歌曲"
- * 输出: { agentId: "lemong", params: { lyrics: "...", style: "民谣" }, confidence: 0.95 }
+ * 输出: { agentId: "music", params: { lyrics: "...", style: "民谣" }, confidence: 0.95 }
  */
 
 import { listAgents } from '../agents/registry.js';
@@ -169,16 +169,16 @@ function fallbackParse(message) {
 
   // 简单关键词匹配
   if (/歌|音乐|写.*曲|创作.*乐|谱曲|作曲/.test(lower)) {
-    return { agentId: 'lemong', params: { lyrics: message }, confidence: 0.6, reasoning: '关键词匹配：音乐创作' };
+    return { agentId: 'music', params: { lyrics: message }, confidence: 0.6, reasoning: '关键词匹配：音乐创作' };
   }
   if (/MV|mv|视频|画面|配图|制作.*视频/.test(lower)) {
-    return { agentId: 'erhu', params: {}, confidence: 0.6, reasoning: '关键词匹配：MV制作' };
+    return { agentId: 'singer', params: {}, confidence: 0.6, reasoning: '关键词匹配：MV制作' };
   }
   if (/族谱|家族|家谱|辈分|亲戚/.test(lower)) {
     return { agentId: 'zhupu', params: { action: 'query' }, confidence: 0.6, reasoning: '关键词匹配：族谱管理' };
   }
   if (/写.*小说|小说|续写|章节|大纲|立意|人物|角色|世界观/.test(lower)) {
-    return { agentId: 'xujie', params: { action: 'write_chapter' }, confidence: 0.6, reasoning: '关键词匹配：小说创作' };
+    return { agentId: 'writer', params: { action: 'write_chapter' }, confidence: 0.6, reasoning: '关键词匹配：小说创作' };
   }
 
   return { agentId: null, params: {}, confidence: 0, reasoning: '无法识别意图' };

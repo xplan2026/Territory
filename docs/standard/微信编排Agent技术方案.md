@@ -16,15 +16,15 @@ Updated: 2026-07-28
 
 | Agent | 编排方式 | 产出物 |
 |-------|---------|--------|
-| Lemong Agent | CLI 调用 | AI 歌曲 MP3 |
-| Erhu Agent | CLI 调用 | AI MV 视频 MP4 |
+| Music Agent | CLI 调用 | AI 歌曲 MP3 |
+| Singer Agent | CLI 调用 | AI MV 视频 MP4 |
 | Zhupu Manager Agent | CLI 调用 | 族谱 JSON / 家训 / 导出 |
 
 ### 不纳入编排的 Agent
 
 | Agent | 原因 |
 |-------|------|
-| Xujie Writer Agent | 需要深度对话交互、多轮审校迭代，不适合微信异步通信，继续使用 IDE 生产 |
+| Writer Agent | 需要深度对话交互、多轮审校迭代，不适合微信异步通信，继续使用 IDE 生产 |
 
 ---
 
@@ -41,7 +41,7 @@ Updated: 2026-07-28
 | 视频合成 | FFmpeg Ken Burns + 拼接 | ✅ 4 核处理 720p/1080p 足够 |
 | Agent 并发 | 3 个 Agent 不同时生产，单线程调度 | ✅ |
 
-> 所有繁重计算（音乐、图片、LLM）均为外部 API 调用，服务器仅作为控制面和编排层。唯一本地 CPU 操作为 Erhu Agent 的 FFmpeg 视频渲染（单次约 2-3 分钟），4 核处理绰绰有余。
+> 所有繁重计算（音乐、图片、LLM）均为外部 API 调用，服务器仅作为控制面和编排层。唯一本地 CPU 操作为 Singer Agent 的 FFmpeg 视频渲染（单次约 2-3 分钟），4 核处理绰绰有余。
 
 ---
 
@@ -60,8 +60,8 @@ iLink-bot
   │
   ├── DeepSeek-v4-flash（意图解析：自然语言 → Agent 指令 + 参数）
   │
-  ├── lemong-agent CLI    → data/Lemong-data/{歌名}/    → MP3
-  ├── erhu-agent CLI      → data/Erhu-data/{歌名}/      → MP4
+  ├── music-agent CLI    → data/Lemong-data/{歌名}/    → MP3
+  ├── singer-agent CLI      → data/Erhu-data/{歌名}/      → MP4
   └── zhupu-manager CLI   → data/Zhupu-data/{家族名}/   → JSON
   │
   ▼
@@ -79,7 +79,7 @@ iLink-bot
 
 ## 四、各 Agent 编排细节
 
-### 4.1 Lemong Agent（歌曲生产）
+### 4.1 Music Agent（歌曲生产）
 
 ```
 用户自然语言示例：
@@ -92,8 +92,8 @@ iLink-bot
 
 1. DeepSeek 解析用户意图 → 提取：主题、风格、歌手偏好
 2. 映射到 CLI 命令：
-   - `./lemong-agent/lemong-agent lyrics --theme "主题"`
-   - `./lemong-agent/lemong-agent generate --style "风格" --lyrics "歌词.json" --title "歌名"`
+   - `./Prod-Agent/music/music-agent lyrics --theme "主题"`
+   - `./Prod-Agent/music/music-agent generate --style "风格" --lyrics "歌词.json" --title "歌名"`
 3. 执行生成，监控进度
 4. 返回结果：MP3 文件路径 + 歌词摘要
 
@@ -101,7 +101,7 @@ iLink-bot
 
 ---
 
-### 4.2 Erhu Agent（MV 生产）
+### 4.2 Singer Agent（MV 生产）
 
 ```
 用户自然语言示例：
@@ -112,8 +112,8 @@ iLink-bot
 **编排流程**：
 
 1. 编排器先生成作品计划文档（`data/Erhu-data/plans/{日期}-{歌名}.md`）
-2. 调用 `./erhu-agent/erhu-agent produce {作品名}` 一键全流程
-3. Erhu 内部自动：作曲（调 lemong-agent）→ 生图（百度文心一格）→ 渲染 MV（FFmpeg）
+2. 调用 `./Prod-Agent/singer/singer-agent produce {作品名}` 一键全流程
+3. Singer 内部自动：作曲（调 music-agent）→ 生图（百度文心一格）→ 渲染 MV（FFmpeg）
 4. 返回结果：MP4 视频路径 + 歌曲摘要
 
 **难度**：⭐⭐ 低。全自动管线，一条命令完成，编排器只需生成计划文档并触发。
@@ -187,18 +187,18 @@ iLink-bot
 
 ## 六、实施路线
 
-### Phase 1：MVP — Lemong Agent 接入（1-2 天）
+### Phase 1：MVP — Music Agent 接入（1-2 天）
 
 - [ ] 在 4C4G 服务器 clone 仓库，安装 Node.js + FFmpeg
 - [ ] 配置环境变量（DEEPSEEK_API_KEY, ACE_API_KEY 等）
 - [ ] 搭建编排器核心（Node.js HTTP 服务 + DeepSeek-v4-flash 意图解析）
-- [ ] 实现 Lemong Agent 的 CLI 调用封装
+- [ ] 实现 Music Agent 的 CLI 调用封装
 - [ ] 接入 iLink-bot 微信通信
 - [ ] 端到端验证：微信发消息 → 生成一首完整歌曲
 
-### Phase 2：Erhu + Zhupu 接入（1-2 天）
+### Phase 2：Singer + Zhupu 接入（1-2 天）
 
-- [ ] 接入 Erhu Agent 全流程 MV 生产
+- [ ] 接入 Singer Agent 全流程 MV 生产
 - [ ] 接入 Zhupu Manager Agent 族谱 CRUD
 - [ ] 异步任务队列 + 生产状态通知
 - [ ] 错误处理与重试机制
@@ -219,7 +219,7 @@ iLink-bot
 | 通信层 | iLink-bot + 微信 | 消息收发 |
 | 编排层 | Node.js HTTP 服务 | 消息路由 + 任务调度 |
 | AI 驱动 | DeepSeek-v4-flash API | 自然语言意图解析 |
-| Agent 层 | Bash CLI (lemong/erhu/zhupu) | 统一 one-shot 命令 |
+| Agent 层 | Bash CLI (music/singer/zhupu) | 统一 one-shot 命令 |
 | 数据层 | `data/` 目录结构 | 构建产物存储（已有规范） |
 
 ---
@@ -230,9 +230,9 @@ iLink-bot
 |------|------|
 | **技术可行性** | ✅ 完全可行 |
 | **资源可行性** | ✅ 4C4G 充裕 |
-| **Lemong/Erhu/Zhupu** | ✅ 直接 CLI 调用，低风险 |
+| **Music/Singer/Zhupu** | ✅ 直接 CLI 调用，低风险 |
 | **微信集成** | ✅ iLink-bot 已验证可用 |
 | **核心风险** | 异步任务的用户体验（等待期间的无感知） |
 | **预计总工期** | 3-6 天（3 个 Phase） |
 
-**总结：技术方案清晰可行。3 个 Agent 均为 one-shot CLI 模式，编排层只需接收微信消息 → LLM 解析意图 → 映射 CLI 命令 → 返回结果。Xujie Writer Agent 保持 IDE 生产模式，不纳入此次编排范围。**
+**总结：技术方案清晰可行。3 个 Agent 均为 one-shot CLI 模式，编排层只需接收微信消息 → LLM 解析意图 → 映射 CLI 命令 → 返回结果。Writer Agent 保持 IDE 生产模式，不纳入此次编排范围。**

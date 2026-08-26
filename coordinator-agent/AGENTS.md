@@ -27,7 +27,7 @@ Coordinator-Agent（代号**大副**）是 Mirage Studio 所有 Agent 的**统�
 │         ▼              ▼              ▼            │
 │  ┌──────────────────────────────────────────┐     │
 │  │         Agent 适配器层 (内部 A2A)         │     │
-│  │  Xujie │ Lemong │ Erhu │ Zhupu │ ...    │     │
+│  │  Writer │ Music │ Singer │ Zhupu │ ...    │     │
 │  └──────────────────────────────────────────┘     │
 │                                                    │
 │  ┌──────────────────┐  ┌──────────────────┐       │
@@ -76,11 +76,11 @@ Coordinator-Agent（代号**大副**）是 Mirage Studio 所有 Agent 的**统�
 
 ```json
 {
-  "agentId": "lemong",
-  "name": "Lemong Agent",
+  "agentId": "music",
+  "name": "Music Agent",
   "description": "AI 音乐创作 Agent",
   "capabilities": ["music_generation"],
-  "endpoint": "internal://lemong",
+  "endpoint": "internal://music",
   "inputSchema": { "lyrics": "string", "style": "string" },
   "outputSchema": { "taskId": "string", "audioUrl": "string" }
 }
@@ -141,10 +141,10 @@ coordinator-agent/
 │   ├── adapters/
 │   │   ├── index.js             # 适配器分发中心 getAdapter(agentId)（S1）
 │   │   ├── paths.js             # AGENT_ROOT / cliPath 路径收口（S2）
-│   │   ├── lemong-adapter.js    # Lemong Agent 适配器（bash CLI）
-│   │   ├── erhu-adapter.js      # Erhu Agent 适配器（bash CLI）
+│   │   ├── music-adapter.js    # Music Agent 适配器（bash CLI）
+│   │   ├── singer-adapter.js      # Singer Agent 适配器（bash CLI）
 │   │   ├── zhupu-adapter.js     # Zhupu Agent 适配器（bash CLI）
-│   │   └── xujie-adapter.js     # Xujie 人控适配器（S3：任务落盘 + 老板回写）
+│   │   └── writer-adapter.js     # Writer 人控适配器（S3：任务落盘 + 老板回写）
 │   └── middleware/
 │       ├── auth.js              # 认证中间件 (JWT/Basic Auth)
 │       └── rate-limit.js        # 限流中间件
@@ -208,20 +208,20 @@ Coordinator 支持以下跨 Agent 编排路径（**全部用户指令触发**，
 
 ### 小说创作链
 ```
-用户指令 → 意图解析 → Xujie Writer: 续写章节
+用户指令 → 意图解析 → Writer Writer: 续写章节
                     → 完成后: 新角色检测 → Zhupu Manager: 同步族谱
 ```
 
 ### 从小说到歌曲链
 ```
-用户指令 → 意图解析 → 提取小说上下文 (Xujie)
-                    → Lemong: 基于章节主题创作歌曲
+用户指令 → 意图解析 → 提取小说上下文 (Writer)
+                    → Music: 基于章节主题创作歌曲
                     → 产物路径回写
 ```
 
 ### 歌曲到 MV 链
 ```
-用户指令 → 意图解析 → Erhu: 基于已有歌曲制作 MV
+用户指令 → 意图解析 → Singer: 基于已有歌曲制作 MV
                     → 产物路径回写
 ```
 
@@ -232,7 +232,7 @@ Coordinator 支持以下跨 Agent 编排路径（**全部用户指令触发**，
 
 ## 与现有 Agent 的关系
 
-- **不替代** Lemong/Erhu/Zhupu/Xujie — 作为上层编排层
+- **不替代** Music/Singer/Zhupu/Writer — 作为上层编排层
 - **不修改** 现有 Agent 的 CLI 接口 — 通过适配器调用
 - **Website** (Astro SSG) 不受影响 — 继续从 `data/` 目录静态读取
 - **Admin UI** 是新独立组件 — 不走 Website 耦合

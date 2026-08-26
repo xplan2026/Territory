@@ -22,10 +22,10 @@ export const AGENT_ROOT = path.resolve(
 
 /** 各 Agent CLI 入口（相对 AGENT_ROOT，与 REGISTER.md / agent-card.js 的 cliEntry 保持一致） */
 export const AGENT_CLI = {
-  lemong: 'lemong-agent/lemong-agent',
-  erhu: 'erhu-agent/erhu-agent',
-  zhupu: 'zhupu-manager-agent/zhupu-manager-agent',
-  // xujie: 无 CLI 入口（人控对话式 Agent），S3 定义调度模式
+  music: 'Prod-Agent/music/music-agent',
+  singer: 'Prod-Agent/singer/singer-agent',
+  zhupu: 'Prod-Agent/zhupu-manager-agent/zhupu-manager-agent',
+  // writer: 无 CLI 入口（人控对话式 Agent），S3 定义调度模式
 };
 
 /**

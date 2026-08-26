@@ -28,12 +28,12 @@
 
 | agentId | 名称 | 能力 | CLI 入口 | 触发方式 | 状态 |
 |---------|------|------|----------|----------|------|
-| `xujie` | Xujie Writer | 小说写作 / 大纲 / 角色 / 世界观 | 无 CLI（人控对话式） | 用户指令触发 | online |
-| `lemong` | Lemong Agent | 音乐创作（歌词/谱曲） | `lemong-agent/lemong-agent` | 用户指令触发 | online |
-| `erhu` | Erhu（二虎） | 数字人 MV 制作 | `erhu-agent/erhu-agent` | 用户指令触发 | online |
+| `writer` | Writer Writer | 小说写作 / 大纲 / 角色 / 世界观 | 无 CLI（人控对话式） | 用户指令触发 | online |
+| `music` | Music Agent | 音乐创作（歌词/谱曲） | `Prod-Agent/music/music-agent` | 用户指令触发 | online |
+| `singer` | Singer（二虎） | 数字人 MV 制作 | `Prod-Agent/singer/singer-agent` | 用户指令触发 | online |
 | `zhupu` | Zhupu Agent | 族谱管理 / 角色一致性 | `zhupu-manager-agent/zhupu-manager-agent` | 随小说更新 / 用户指令 | online |
 
-> **触发方式说明**: Xujie / Lemong / Erhu 均为**用户指令触发**，非自动联动。小说更新不会自动触发歌曲/MV 创作。Zhupu 跟随小说更新触发角色同步。
+> **触发方式说明**: Writer / Music / Singer 均为**用户指令触发**，非自动联动。小说更新不会自动触发歌曲/MV 创作。Zhupu 跟随小说更新触发角色同步。
 >
 > **对外 Agent（不参与内部调度）**:
 
@@ -46,7 +46,7 @@
 1. 在 `src/agents/agent-card.js` 的 `AGENT_CARDS` 数组中新增对象（8 个字段完整）
 2. 在 `src/adapters/` 下新增 `{agentId}-adapter.js`：
    - **无头 CLI Agent**：导出 `export async function execute(task)`（内部 `bash cliPath(agentId) ...` 调用）
-   - **人控对话式 Agent**（如 Xujie）：导出 `execute(task)`（任务落盘）+ `acknowledge(taskId, outcome)`（老板回写）
+   - **人控对话式 Agent**（如 Writer）：导出 `execute(task)`（任务落盘）+ `acknowledge(taskId, outcome)`（老板回写）
 3. 在 `src/adapters/index.js` 的 `ADAPTERS` 注册表中登记
 4. 在 `src/intent/parser.js` 的 `fallbackParse()` 增加关键词兜底
 5. 同步更新**本文档**注册表 + `AGENTS.md` 编排链 + `SOUL.md` 可调度清单
@@ -96,7 +96,7 @@
 | `task.create` | → Coordinator | 创建编排任务 | `POST /internal/task.create`（仅 localhost） |
 | `task.status` | ← Coordinator | 查询任务状态 | `POST /internal/task.status`（仅 localhost） |
 | `task.execute` | → Coordinator | 执行任务（调度到适配器） | `POST /internal/task.execute`（仅 localhost） |
-| `task.acknowledge` | → Coordinator | 老板确认回写（Xujie 人控任务） | `POST /internal/task.acknowledge`（仅 localhost） |
+| `task.acknowledge` | → Coordinator | 老板确认回写（Writer 人控任务） | `POST /internal/task.acknowledge`（仅 localhost） |
 | 对外 A2A | ←→ 外网 | **已取消**（2026-08-12 起 Coordinator 不对外暴露 A2A，由宣传大使承接） | — |
 
 ---
@@ -106,6 +106,6 @@
 | 日期 | 变更 |
 |------|------|
 | 2026-08-12 | 取消 Coordinator 对外 A2A（`A2A_EXTERNAL_ENABLED` 默认关闭）；登记外交大使 Agent（对外）；拆分本文件 |
-| 2026-08-15 | S3：Xujie 调度接入（选项 A 任务队列 + 老板确认）；注册 `task.execute`/`task.acknowledge`；新增人控状态 `waiting` |
+| 2026-08-15 | S3：Writer 调度接入（选项 A 任务队列 + 老板确认）；注册 `task.execute`/`task.acknowledge`；新增人控状态 `waiting` |
 | 2026-08-21 18:00 | 外交大使（Ambassador）定位升级：从"宣传大使"改为"外交大使"，增加社交功能 |
 | 2026-08-25 | Ambassador 已部署上线（4C4G 服务器，PG 存储 + 订单 + 微信通知 + GEO 记录）；对外 A2A 端点生效 |

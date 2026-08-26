@@ -9,7 +9,7 @@ Updated: 2026-08-21 17:00
 > **状态**: 已验证  
 > **官方仓库**: https://github.com/ace-step/ACE-Step-1.5  
 > **API 地址**: https://api.acemusic.ai  
-> **关联**: `/workspace/lemong-agent/` — Lemong Agent 独立音乐创作代理
+> **关联**: `/workspace/Prod-Agent/music/` — Music Agent 独立音乐创作代理
 
 ---
 
@@ -275,7 +275,7 @@ uv run acestep-openrouter --host 0.0.0.0 --port 8002
 
 ## 十二、Lemong Agent 预设风格
 
-详见 `lemong-agent/templates/` 目录，每种风格包含完整的 prompt 模板、BPM、乐器、情绪参数。
+详见 `Prod-Agent/music/templates/` 目录，每种风格包含完整的 prompt 模板、BPM、乐器、情绪参数。
 
 | # | 风格 | BPM 范围 | 核心乐器 |
 |---|------|----------|----------|

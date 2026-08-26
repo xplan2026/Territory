@@ -20,7 +20,7 @@ import { internalRouter } from './api/internal.js';
 import { externalRouter } from './api/external.js';
 import { adminRouter } from './api/admin.js';
 import { workbenchRouter } from './api/workbench.js';
-import { xujieRouter } from './api/xujie-skills.js';
+import { writerRouter } from './api/writer-skills.js';
 import { authRouter } from './api/auth.js';
 import { wechatRouter } from './api/wechat.js';
 import { ambassadorRouter } from './api/ambassador.js';
@@ -55,7 +55,7 @@ app.use('/internal', (req, res, next) => {
 app.use('/admin', authMiddleware, adminRouter);
 app.use('/admin', authMiddleware, workbenchRouter);
 app.use('/admin', authMiddleware, wechatRouter);
-app.use('/admin/xujie', authMiddleware, xujieRouter);
+app.use('/admin/writer', authMiddleware, writerRouter);
 app.use('/admin/ambassador', authMiddleware, ambassadorRouter);
 
 // 对外 A2A —— 默认关闭（2026-08-12 起 Coordinator 不再对外暴露 A2A）

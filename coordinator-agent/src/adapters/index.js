@@ -2,22 +2,22 @@
  * 适配器分发中心（S1 修复：coordinator.js → getAdapter(agentId) 路由）
  *
  * 注册表：
- *   - lemong / erhu / zhupu：可无头 CLI Agent（execute 真实调用 CLI）
- *   - xujie：人控对话式 Agent（S3 决策选项 A — 任务落盘 + 老板确认回写）
+ *   - music / singer / zhupu：可无头 CLI Agent（execute 真实调用 CLI）
+ *   - writer：人控对话式 Agent（S3 决策选项 A — 任务落盘 + 老板确认回写）
  */
 
-import { execute as executeLemong } from './lemong-adapter.js';
-import { execute as executeErhu } from './erhu-adapter.js';
+import { execute as executeMusic } from './music-adapter.js';
+import { execute as executeSinger } from './singer-adapter.js';
 import { execute as executeZhupu } from './zhupu-adapter.js';
-import { execute as executeXujie, acknowledge as acknowledgeXujie } from './xujie-adapter.js';
+import { execute as executeWriter, acknowledge as acknowledgeWriter } from './writer-adapter.js';
 import { AGENT_ROOT } from './paths.js';
 
 /** 适配器注册表 */
 const ADAPTERS = {
-  lemong: { execute: executeLemong },
-  erhu: { execute: executeErhu },
+  music: { execute: executeMusic },
+  singer: { execute: executeSinger },
   zhupu: { execute: executeZhupu },
-  xujie: { execute: executeXujie, acknowledge: acknowledgeXujie },
+  writer: { execute: executeWriter, acknowledge: acknowledgeWriter },
 };
 
 /**

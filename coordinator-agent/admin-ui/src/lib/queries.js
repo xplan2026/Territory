@@ -14,21 +14,21 @@ export const qk = {
   dataFile: (path) => ['data', 'file', path],
   dataSearch: (q) => ['data', 'search', q],
   dataStats: ['data', 'stats'],
-  xujie: {
-    skills: ['xujie', 'skills'],
-    characters: ['xujie', 'characters'],
-    character: (name) => ['xujie', 'characters', name],
-    characterTimeline: (name) => ['xujie', 'characters', name, 'timeline'],
-    outline: ['xujie', 'outline'],
-    chapters: ['xujie', 'chapters'],
-    chapter: (file) => ['xujie', 'chapters', file],
-    notes: ['xujie', 'notes'],
-    benchmarks: ['xujie', 'benchmarks'],
-    worldbuilding: ['xujie', 'worldbuilding'],
-    tracking: ['xujie', 'tracking'],
-    feedback: (chapter) => ['xujie', 'feedback', chapter || 'all'],
-    impact: (q) => ['xujie', 'impact', q],
-    quality: ['xujie', 'quality'],
+  writer: {
+    skills: ['writer', 'skills'],
+    characters: ['writer', 'characters'],
+    character: (name) => ['writer', 'characters', name],
+    characterTimeline: (name) => ['writer', 'characters', name, 'timeline'],
+    outline: ['writer', 'outline'],
+    chapters: ['writer', 'chapters'],
+    chapter: (file) => ['writer', 'chapters', file],
+    notes: ['writer', 'notes'],
+    benchmarks: ['writer', 'benchmarks'],
+    worldbuilding: ['writer', 'worldbuilding'],
+    tracking: ['writer', 'tracking'],
+    feedback: (chapter) => ['writer', 'feedback', chapter || 'all'],
+    impact: (q) => ['writer', 'impact', q],
+    quality: ['writer', 'quality'],
   },
 };
 
@@ -128,23 +128,23 @@ export function useDataSearch(q, enabled = false) {
   });
 }
 
-// ==================== Xujie Skill Hooks ====================
+// ==================== Writer Skill Hooks ====================
 
 /** Skill 元数据 */
-export function useXujieSkills() {
-  return useQuery({ queryKey: qk.xujie.skills, queryFn: () => api.xujie.getSkills() });
+export function useWriterSkills() {
+  return useQuery({ queryKey: qk.writer.skills, queryFn: () => api.writer.getSkills() });
 }
 
 /** 角色列表 */
 export function useCharacters() {
-  return useQuery({ queryKey: qk.xujie.characters, queryFn: () => api.xujie.getCharacters() });
+  return useQuery({ queryKey: qk.writer.characters, queryFn: () => api.writer.getCharacters() });
 }
 
 /** 角色详情 */
 export function useCharacter(name, enabled = true) {
   return useQuery({
-    queryKey: qk.xujie.character(name),
-    queryFn: () => api.xujie.getCharacter(name),
+    queryKey: qk.writer.character(name),
+    queryFn: () => api.writer.getCharacter(name),
     enabled: !!name && enabled,
   });
 }
@@ -152,8 +152,8 @@ export function useCharacter(name, enabled = true) {
 /** 角色主时间线 */
 export function useCharacterTimeline(name, enabled = true) {
   return useQuery({
-    queryKey: qk.xujie.characterTimeline(name),
-    queryFn: () => api.xujie.getCharacterTimeline(name),
+    queryKey: qk.writer.characterTimeline(name),
+    queryFn: () => api.writer.getCharacterTimeline(name),
     enabled: !!name && enabled,
   });
 }
@@ -162,53 +162,53 @@ export function useCharacterTimeline(name, enabled = true) {
 export function useSaveCharacter() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ name, title, content }) => api.xujie.saveCharacter(name, title, content),
+    mutationFn: ({ name, title, content }) => api.writer.saveCharacter(name, title, content),
     onSuccess: (_d, { name }) => {
-      qc.invalidateQueries({ queryKey: qk.xujie.characters });
-      qc.invalidateQueries({ queryKey: qk.xujie.character(name) });
+      qc.invalidateQueries({ queryKey: qk.writer.characters });
+      qc.invalidateQueries({ queryKey: qk.writer.character(name) });
     },
   });
 }
 
 /** 大纲 */
 export function useOutline() {
-  return useQuery({ queryKey: qk.xujie.outline, queryFn: () => api.xujie.getOutline() });
+  return useQuery({ queryKey: qk.writer.outline, queryFn: () => api.writer.getOutline() });
 }
 
 /** 保存大纲 */
 export function useSaveOutline() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ outline, plan }) => api.xujie.saveOutline(outline, plan),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.xujie.outline }),
+    mutationFn: ({ outline, plan }) => api.writer.saveOutline(outline, plan),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.writer.outline }),
   });
 }
 
 /** 章节树 */
 export function useChapters(refetchInterval = 15000) {
-  return useQuery({ queryKey: qk.xujie.chapters, queryFn: () => api.xujie.getChapters(), refetchInterval });
+  return useQuery({ queryKey: qk.writer.chapters, queryFn: () => api.writer.getChapters(), refetchInterval });
 }
 
 /** 章节正文 */
 export function useChapter(file, enabled = true) {
   return useQuery({
-    queryKey: qk.xujie.chapter(file),
-    queryFn: () => api.xujie.getChapter(file),
+    queryKey: qk.writer.chapter(file),
+    queryFn: () => api.writer.getChapter(file),
     enabled: !!file && enabled,
   });
 }
 
 /** 思想笔记列表 */
 export function useNotes() {
-  return useQuery({ queryKey: qk.xujie.notes, queryFn: () => api.xujie.getNotes() });
+  return useQuery({ queryKey: qk.writer.notes, queryFn: () => api.writer.getNotes() });
 }
 
 /** 保存思想笔记 */
 export function useSaveNote() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ name, title, content, tags }) => api.xujie.saveNote(name, title, content, tags),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.xujie.notes }),
+    mutationFn: ({ name, title, content, tags }) => api.writer.saveNote(name, title, content, tags),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.writer.notes }),
   });
 }
 
@@ -216,27 +216,27 @@ export function useSaveNote() {
 export function useDeleteNote() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (name) => api.xujie.deleteNote(name),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.xujie.notes }),
+    mutationFn: (name) => api.writer.deleteNote(name),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.writer.notes }),
   });
 }
 
 /** 素材：benchmarks / worldbuilding / tracking */
 export function useBenchmarks() {
-  return useQuery({ queryKey: qk.xujie.benchmarks, queryFn: () => api.xujie.getBenchmarks() });
+  return useQuery({ queryKey: qk.writer.benchmarks, queryFn: () => api.writer.getBenchmarks() });
 }
 export function useWorldbuilding() {
-  return useQuery({ queryKey: qk.xujie.worldbuilding, queryFn: () => api.xujie.getWorldbuilding() });
+  return useQuery({ queryKey: qk.writer.worldbuilding, queryFn: () => api.writer.getWorldbuilding() });
 }
 export function useTracking() {
-  return useQuery({ queryKey: qk.xujie.tracking, queryFn: () => api.xujie.getTracking() });
+  return useQuery({ queryKey: qk.writer.tracking, queryFn: () => api.writer.getTracking() });
 }
 
 /** 章节修改意见 */
 export function useFeedback(chapter) {
   return useQuery({
-    queryKey: qk.xujie.feedback(chapter),
-    queryFn: () => api.xujie.getFeedback(chapter),
+    queryKey: qk.writer.feedback(chapter),
+    queryFn: () => api.writer.getFeedback(chapter),
     refetchInterval: 10000,
   });
 }
@@ -245,10 +245,10 @@ export function useFeedback(chapter) {
 export function useAddFeedback() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ chapter, content, dimension }) => api.xujie.addFeedback(chapter, content, dimension),
+    mutationFn: ({ chapter, content, dimension }) => api.writer.addFeedback(chapter, content, dimension),
     onSuccess: (_d, { chapter }) => {
-      qc.invalidateQueries({ queryKey: qk.xujie.feedback(chapter) });
-      qc.invalidateQueries({ queryKey: qk.xujie.feedback('all') });
+      qc.invalidateQueries({ queryKey: qk.writer.feedback(chapter) });
+      qc.invalidateQueries({ queryKey: qk.writer.feedback('all') });
     },
   });
 }
@@ -257,9 +257,9 @@ export function useAddFeedback() {
 export function useSetFeedbackStatus() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, status }) => api.xujie.setFeedbackStatus(id, status),
+    mutationFn: ({ id, status }) => api.writer.setFeedbackStatus(id, status),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: qk.xujie.feedback });
+      qc.invalidateQueries({ queryKey: qk.writer.feedback });
     },
   });
 }
@@ -267,8 +267,8 @@ export function useSetFeedbackStatus() {
 /** 蝴蝶效应影响分析 */
 export function useImpact(q, enabled = false) {
   return useQuery({
-    queryKey: qk.xujie.impact(q),
-    queryFn: () => api.xujie.getImpact(q),
+    queryKey: qk.writer.impact(q),
+    queryFn: () => api.writer.getImpact(q),
     enabled: enabled && !!q,
   });
 }

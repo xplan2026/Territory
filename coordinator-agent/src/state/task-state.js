@@ -12,7 +12,7 @@
 export const TASK_STATES = {
   PENDING: 'pending',
   RUNNING: 'running',
-  WAITING: 'waiting', // 等待老板确认（Xujie 人控对话式 Agent）
+  WAITING: 'waiting', // 等待老板确认（Writer 人控对话式 Agent）
   SUCCESS: 'success',
   FAILED: 'failed',
   CANCELLED: 'cancelled',

@@ -26,9 +26,9 @@ Updated: 2026-08-21 18:00
 
 | 名词 | agentId | 定义 |
 |------|---------|------|
-| Xujie Writer | `xujie` | 小说《幻觉》创作 Agent（项目基石），管理章节/大纲/角色/世界观 |
-| Lemong | `lemong` | AI 音乐创作 Agent（ACE Step1.5 API） |
-| Erhu / 二虎 | `erhu` | 数字人歌手 MV 制作 Agent，也是工作室数字人歌手 IP 形象 |
+| Writer Writer | `writer` | 小说《幻觉》创作 Agent（项目基石），管理章节/大纲/角色/世界观 |
+| Music | `music` | AI 音乐创作 Agent（ACE Step1.5 API） |
+| Singer / 二虎 | `singer` | 数字人歌手 MV 制作 Agent，也是工作室数字人歌手 IP 形象 |
 | Zhupu | `zhupu` | 小说家族族谱管理 Agent，保障角色一致性 |
 
 ## 产物与数据

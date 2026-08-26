@@ -300,7 +300,7 @@ async function processIncoming(from, text) {
       } else {
         const finalTask = await executeTask(res.task.id);
         if (finalTask.status === TASK_STATES.WAITING) {
-          // 人控任务（如 Xujie）：等待老板确认；完成后由 task:done 订阅主动推送
+          // 人控任务（如 Writer）：等待老板确认；完成后由 task:done 订阅主动推送
           replyText = `任务已创建（${finalTask.id}），「${card.name}」需要老板确认后才会继续。完成后我会第一时间通知你。`;
         } else {
           // 终态任务：标记已通知，避免与 task:done 订阅重复推送
@@ -411,7 +411,7 @@ function buildTaskStatusText(taskId) {
 
 function buildSongsText() {
   const index = getProjectIndex();
-  if (!index.songs.length) return '暂无已生成的歌曲。可发「写一首关于XX的歌」让我调度 Lemong。';
+  if (!index.songs.length) return '暂无已生成的歌曲。可发「写一首关于XX的歌」让我调度 Music。';
   return `【已生成歌曲 ${index.songs.length} 首】\n${index.songs.join('、')}\n\n发「写一首关于XX的歌」即可开始新创作。`;
 }
 

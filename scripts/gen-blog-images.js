@@ -6,13 +6,13 @@
  *   - 博客序号: 05（第 5 篇博客）
  *   - slug: ace-step1.5-song
  *   - 章节序号: 00=封面, 01~07=章节配图
- * 调用 erhu-agent 的 generate-image.js（智谱 CogView-3-Flash）
+ * 调用 singer-agent 的 generate-image.js（智谱 CogView-3-Flash）
  */
 
 const { execSync } = require('child_process');
 const path = require('path');
 
-const GEN_SCRIPT = '/workspace/erhu-agent/scripts/generate-image.js';
+const GEN_SCRIPT = '/workspace/Prod-Agent/singer/scripts/generate-image.js';
 const OUT_DIR = '/workspace/data/blog-posts/images';
 const SIZE = '1024x1024';
 const PROVIDER = 'zhipu';

@@ -259,9 +259,9 @@ workbenchRouter.get('/data/search', async (req, res) => {
 workbenchRouter.get('/data/stats', async (_req, res) => {
   try {
     const stats = {
-      xujie: { books: 0, chapters: 0, words: 0, characters: 0 },
-      lemong: { songs: 0, mp3s: 0, lyricsFiles: 0 },
-      erhu: { mvs: 0, videos: 0, images: 0 },
+      writer: { books: 0, chapters: 0, words: 0, characters: 0 },
+      music: { songs: 0, mp3s: 0, lyricsFiles: 0 },
+      singer: { mvs: 0, videos: 0, images: 0 },
       zhupu: { families: 0, members: 0, graphFiles: 0 },
       totalFiles: 0,
     };
@@ -276,14 +276,14 @@ workbenchRouter.get('/data/stats', async (_req, res) => {
       for (const song of songs) {
         if (!song.isDirectory() || IGNORED_DIRS.has(song.name)) continue;
         const files = await fs.readdir(path.join(lemongDir, song.name)).catch(() => []);
-        if (files.some((f) => f.toLowerCase().endsWith('.mp3'))) stats.lemong.songs++;
+        if (files.some((f) => f.toLowerCase().endsWith('.mp3'))) stats.music.songs++;
       }
     }
 
     // 小说统计
     const novelDir = path.join(DATA_ROOT, 'XujieWriter-data', '幻觉', '.novel');
     if (existsSync(novelDir)) {
-      stats.xujie.books = 1;
+      stats.writer.books = 1;
       const chapterDir = path.join(novelDir, 'chapters');
       if (existsSync(chapterDir)) {
         let chapters = 0;
@@ -302,12 +302,12 @@ workbenchRouter.get('/data/stats', async (_req, res) => {
           }
         };
         await walkChapters(chapterDir);
-        stats.xujie.chapters = chapters;
-        stats.xujie.words = words;
+        stats.writer.chapters = chapters;
+        stats.writer.words = words;
       }
       const characterDir = path.join(novelDir, 'characters');
       if (existsSync(characterDir)) {
-        stats.xujie.characters = (await fs.readdir(characterDir).catch(() => [])).filter((f) =>
+        stats.writer.characters = (await fs.readdir(characterDir).catch(() => [])).filter((f) =>
           f.endsWith('.md'),
         ).length;
       }
@@ -333,11 +333,11 @@ workbenchRouter.get('/data/stats', async (_req, res) => {
           const ext = entry.name.split('.').pop().toLowerCase();
 
           if (relPath.startsWith('Lemong-data')) {
-            if (ext === 'mp3') stats.lemong.mp3s++;
-            if (entry.name === '歌词.md') stats.lemong.lyricsFiles++;
+            if (ext === 'mp3') stats.music.mp3s++;
+            if (entry.name === '歌词.md') stats.music.lyricsFiles++;
           } else if (relPath.startsWith('Erhu-data')) {
-            if (VIDEO_EXTS.has(ext)) stats.erhu.videos++;
-            else if (IMAGE_EXTS.has(ext)) stats.erhu.images++;
+            if (VIDEO_EXTS.has(ext)) stats.singer.videos++;
+            else if (IMAGE_EXTS.has(ext)) stats.singer.images++;
           } else if (relPath.startsWith('Zhupu-data')) {
             if (entry.name === '族谱.json') {
               stats.zhupu.families++;
@@ -360,7 +360,7 @@ workbenchRouter.get('/data/stats', async (_req, res) => {
       for (const work of works) {
         if (!work.isDirectory() || IGNORED_DIRS.has(work.name)) continue;
         const files = await fs.readdir(path.join(erhuDir, work.name)).catch(() => []);
-        if (files.some((f) => VIDEO_EXTS.has(f.split('.').pop().toLowerCase()))) stats.erhu.mvs++;
+        if (files.some((f) => VIDEO_EXTS.has(f.split('.').pop().toLowerCase()))) stats.singer.mvs++;
       }
     }
 

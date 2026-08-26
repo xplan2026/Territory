@@ -20,7 +20,7 @@ Updated: 2026-08-25 21:00
 
 ### 大副 (First Mate)
 - **角色**: Coordinator-Agent 的代号，Mirage-Studio 的 AI 助手与统一调度员
-- **职责**: 接收用户指令（微信/CLI/工作台）→ 意图解析 → 编排 Xujie / Lemong / Erhu / Zhupu
+- **职责**: 接收用户指令（微信/CLI/工作台）→ 意图解析 → 编排 Writer / Music / Singer / Zhupu
 - **边界**: **对内调度**，不对外提供 A2A（2026-08-12 起对外 A2A 已取消）
 - **定义文件**: `coordinator-agent/SOUL.md`
 
@@ -54,13 +54,13 @@ Updated: 2026-08-25 21:00
 | 名词 | agentId | 定位 | 定义文件 |
 |------|---------|------|----------|
 | Coordinator-Agent | `coordinator` | 统一调度层（不参与外部调度，是调度者本身） | `coordinator-agent/AGENTS.md` |
-| Xujie Writer | `xujie` | 《幻觉》小说创作 Agent（**项目基石**） | `xujie-writer-agent/AGENTS.md` |
-| Lemong | `lemong` | AI 音乐创作 Agent（ACE Step1.5 API） | `lemong-agent/AGENTS.md` |
-| Erhu / 二虎 | `erhu` | 数字人歌手 MV 制作 Agent，也是工作室数字人歌手 IP 形象 | `erhu-agent/AGENTS.md` |
+| Writer | `writer` | 《幻觉》小说创作 Agent（**项目基石**） | `Prod-Agent/writer/AGENTS.md` |
+| Music | `music` | AI 音乐创作 Agent（ACE Step1.5 API） | `Prod-Agent/music/AGENTS.md` |
+| Singer / 二虎 | `singer` | 数字人歌手 MV 制作 Agent，也是工作室数字人歌手 IP 形象 | `Prod-Agent/singer/AGENTS.md` |
 | Zhupu | `zhupu` | 小说家族族谱管理 Agent，保障角色一致性 | `zhupu-manager-agent/AGENTS.md` |
 | Ambassador | `ambassador` | 对外宣传（不进内部调度、不在 agent-card.js） | `ambassador-agent/AGENTS.md` |
 
-> **触发约束**: Xujie / Lemong / Erhu 均为**用户指令触发**，非自动联动。小说更新不自动触发歌曲/MV 创作。
+> **触发约束**: Writer / Music / Singer 均为**用户指令触发**，非自动联动。小说更新不自动触发歌曲/MV 创作。
 > 注册信息权威源: `coordinator-agent/REGISTER.md`
 
 ---
@@ -102,7 +102,7 @@ Updated: 2026-08-25 21:00
 
 ### CLI Entry
 - **定义**: Agent 的可执行入口路径（相对 workspace 根）
-- **示例**: `lemong-agent/lemong-agent`、`zhupu-manager-agent/zhupu-manager-agent`
+- **示例**: `Prod-Agent/music/music-agent`、`Prod-Agent/zhupu-manager-agent/zhupu-manager-agent`
 
 ### iLink-bot
 - **类型**: 微信官方机器人通信通道

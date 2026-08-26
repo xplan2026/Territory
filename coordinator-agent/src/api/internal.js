@@ -110,7 +110,7 @@ internalRouter.post('/task.execute', async (req, res) => {
   }
 });
 
-// task.acknowledge — 老板确认回写（S3：Xujie 人控任务）
+// task.acknowledge — 老板确认回写（S3：Writer 人控任务）
 // body: { taskId, success, result?, error? }
 internalRouter.post('/task.acknowledge', async (req, res) => {
   try {

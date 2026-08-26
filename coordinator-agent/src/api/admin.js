@@ -111,7 +111,7 @@ adminRouter.post('/tasks/:taskId/retry', (req, res) => {
   }
 });
 
-// 老板确认回写（S3：Xujie 人控任务 — 老板在 WebIDE 完成后回写状态）
+// 老板确认回写（S3：Writer 人控任务 — 老板在 WebIDE 完成后回写状态）
 // body: { success: boolean, result?: object, error?: string }
 adminRouter.post('/tasks/:taskId/acknowledge', async (req, res) => {
   try {

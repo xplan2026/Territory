@@ -246,9 +246,9 @@ Suno 更吃：
 
 ---
 
-## 对 Lemong Agent 的参考价值
+## 对 Music Agent 的参考价值
 
-Lemong Agent 使用的是 ACE API（非 Suno），但以下经验可迁移：
+Music Agent 使用的是 ACE API（非 Suno），但以下经验可迁移：
 
 1. **Style/Lyrics 分离理念**：ACE 的 `caption`（风格描述）与歌词也应严格分离，这与我们已验证的"歌词中不得混入英文描述"规则一致
 2. **标签顺序权重**：ACE 可能也有类似的前置加权机制，`caption` 中应把最关键的风格词放在最前面

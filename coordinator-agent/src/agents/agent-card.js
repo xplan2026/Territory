@@ -20,11 +20,11 @@
 /** @type {AgentCard[]} */
 export const AGENT_CARDS = [
   {
-    agentId: 'lemong',
-    name: 'Lemong Agent',
+    agentId: 'music',
+    name: 'Music Agent',
     description: 'AI 音乐创作 Agent，使用 ACE Step1.5 API 生成歌曲',
     capabilities: ['music_generation'],
-    cliEntry: 'lemong-agent/lemong-agent',
+    cliEntry: 'Prod-Agent/music/music-agent',
     inputSchema: {
       type: 'object',
       required: ['lyrics', 'style'],
@@ -45,16 +45,16 @@ export const AGENT_CARDS = [
     status: 'online',
   },
   {
-    agentId: 'erhu',
-    name: 'Erhu Agent (二虎)',
+    agentId: 'singer',
+    name: 'Singer Agent (二虎)',
     description: 'AI 数字人歌手 MV 制作 Agent',
     capabilities: ['mv_production'],
-    cliEntry: 'erhu-agent/erhu-agent',
+    cliEntry: 'Prod-Agent/singer/singer-agent',
     inputSchema: {
       type: 'object',
       required: ['songPath'],
       properties: {
-        songPath: { type: 'string', description: '歌曲路径（来自 Lemong）' },
+        songPath: { type: 'string', description: '歌曲路径（来自 Music）' },
         plan: { type: 'string', description: 'MV 制作计划' },
       },
     },
@@ -73,7 +73,7 @@ export const AGENT_CARDS = [
     name: 'Zhupu Manager Agent (族谱管家)',
     description: '数字化家族成员管理、族谱树构建与查询',
     capabilities: ['family_tree_management'],
-    cliEntry: 'zhupu-manager-agent/zhupu-manager-agent',
+    cliEntry: 'Prod-Agent/zhupu-manager-agent/zhupu-manager-agent',
     inputSchema: {
       type: 'object',
       required: ['action'],
@@ -93,11 +93,11 @@ export const AGENT_CARDS = [
     status: 'online',
   },
   {
-    agentId: 'xujie',
-    name: 'Xujie Writer Agent',
+    agentId: 'writer',
+    name: 'Writer Agent',
     description: 'AI 辅助长篇小说写作 Agent，负责《幻觉》章节创作与素材管理',
     capabilities: ['novel_writing', 'outline_management', 'character_management'],
-    cliEntry: 'xujie-writer-agent/',
+    cliEntry: 'Prod-Agent/writer/',
     inputSchema: {
       type: 'object',
       required: ['action'],

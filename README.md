@@ -32,7 +32,7 @@ Updated: 2026-08-25 15:00
 |------|-------|------|
 | 主 Agent | **Coordinator** | 统一调度层：意图解析、任务编排、状态管理 |
 | 宣传大使 | **Ambassador** | 对外宣传 / 社交联络 / **接业务** |
-| 生产 Agent | **Xujie / Lemong / Erhu / Zhupu** | 小说 / 歌曲 / MV / 族谱等各类型内容生产 |
+| 生产 Agent | **Writer / Music / Singer / Zhupu** | 小说 / 歌曲 / MV / 族谱等各类型内容生产 |
 
 > **生产 Agent 可以根据主题而变更、重新设计** —— 主题不限于《幻觉》：可以是某行业的持续博文、其它小说、作者的短文与经历等等。坐地虎提供的是"AI 辅助创作 + 发布 + 宣传"的**平台框架**，而非绑定单一内容。
 
@@ -54,20 +54,20 @@ Updated: 2026-08-25 15:00
 - **职责**：对外宣传、社交关系维护、**承接业务需求**
 - **对外入口**：Google A2A 兼容接口
 
-### Xujie Writer — 小说创作 Agent
+### Writer — 小说创作 Agent
 
 - **定位**：AI 辅助长篇小说创作（人控 AI 辅助）
 - **功能**：大纲 / 细纲 / 世界观设定 / 角色档案 / 章节创作全流程
 - **特点**：设定管理 + 逻辑一致性，由人掌控创意与决策
 - **产出**：《幻觉》四卷家族史诗（Demo 示例）
 
-### Lemong — AI 音乐创作 Agent
+### Music — AI 音乐创作 Agent
 
 - **定位**：AI 歌曲创作，追求精细化控制
 - **技术栈**：DeepSeek（歌词与结构）+ ACE Step1.5 API（音频生成）
 - **产出**：歌曲（歌词 + 音频）
 
-### Erhu（二虎）— 数字人歌手 MV 制作 Agent
+### Singer（二虎）— 数字人歌手 MV 制作 Agent
 
 - **定位**：AI 数字人歌手「二虎」的 MV 制作
 - **技术栈**：图片生成（文心一格）+ FFmpeg（视频合成）
@@ -154,14 +154,14 @@ Mirage-Studio 开发团队可承接**生产 Agents 的按需改造**：
           ┌────────────┘   │   │   └──────────────┐
           ▼                ▼   ▼                   ▼
 ┌──────────────────┐ ┌──────────────┐ ┌──────────────────┐
-│ xujie-writer     │ │  lemong      │ │  zhupu-manager   │
+│ writer     │ │  music      │ │  zhupu-manager   │
 │ 《幻觉》小说创作  │ │  AI 歌曲创作  │ │  角色族谱管理     │
 └────────┬─────────┘ └──────┬───────┘ └──────────────────┘
          │                  │
          │ 角色设定同步      │ 歌曲 → MV
          ▼                  ▼
 ┌──────────────────┐ ┌──────────────┐
-│ zhupu-manager    │ │  erhu        │
+│ zhupu-manager    │ │  singer        │
 │  一致性保障       │ │  数字人 MV    │
 └──────────────────┘ └──────────────┘
                            │
@@ -182,19 +182,19 @@ Mirage-Studio 开发团队可承接**生产 Agents 的按需改造**：
 
 ### 小说创作链
 ```
-用户指令 → Coordinator → Xujie Writer: 续写章节
+用户指令 → Coordinator → Writer: 续写章节
                         → 新角色 → Zhupu Manager: 更新族谱
 ```
 
 ### 从小说到歌曲
 ```
-用户指令 → Coordinator → Lemong: 基于《幻觉》第X章主题创作歌曲
+用户指令 → Coordinator → Music: 基于《幻觉》第X章主题创作歌曲
                         → 产物回写
 ```
 
 ### 歌曲到 MV
 ```
-用户指令 → Coordinator → Erhu: 将歌曲《XXX》升级为 MV
+用户指令 → Coordinator → Singer: 将歌曲《XXX》升级为 MV
                         → 产物回写
 ```
 
@@ -252,10 +252,10 @@ data/
 ├── README.md
 ├── .env                         # 敏感配置（不提交 Git）
 ├── coordinator-agent/           # 统一调度层 ✅ 已部署
-├── xujie-writer-agent/          # 小说创作 Agent
-├── zhupu-manager-agent/         # 族谱管理 Agent
-├── lemong-agent/                # AI 音乐创作 Agent
-├── erhu-agent/                  # 数字人 MV Agent
+├── Prod-Agent/writer/          # 小说创作 Agent
+├── Prod-Agent/zhupu-manager-agent/         # 族谱管理 Agent
+├── Prod-Agent/music/                # AI 音乐创作 Agent
+├── Prod-Agent/singer/                  # 数字人 MV Agent
 ├── ambassador-agent/            # 对外宣传大使 Agent
 ├── website/                     # 「幻觉」IP 官方网站（Cloudflare Pages）
 ├── data/                        # Agent 构建产物

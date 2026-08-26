@@ -11,7 +11,7 @@
 | # | 项 | 优先级 | 说明 |
 |---|-----|--------|------|
 | 1.1 | `package.json` 初始化 | 最高 | Express + cors + dotenv |
-| 1.2 | Agent 注册表 (`agents/registry.js`) | 最高 | Lemong/Erhu/Zhupu + Agent Card 定义 |
+| 1.2 | Agent 注册表 (`agents/registry.js`) | 最高 | Music/Singer/Zhupu + Agent Card 定义 |
 | 1.3 | 意图解析引擎 (`intent/parser.js`) | 最高 | DeepSeek-v4-flash：自然语言 → Agent ID + 参数 |
 | 1.4 | 任务状态机 (`state/task-state.js`) | 最高 | pending → running → success/failed, 内存存储 |
 | 1.5 | Coordinator 核心 (`coordinator.js`) | 最高 | 接收请求 → 解析 → 分配 → 跟踪 |
@@ -42,13 +42,13 @@
 
 | # | 项 | 优先级 | 说明 |
 |---|-----|--------|------|
-| 3.1 | Lemong 适配器 (`adapters/lemong-adapter.js`) | 最高 | 调用 `lemong-agent/lemong-agent` CLI |
-| 3.2 | Erhu 适配器 (`adapters/erhu-adapter.js`) | 高 | 调用 `erhu-agent/erhu-agent` CLI |
+| 3.1 | Music 适配器 (`adapters/music-adapter.js`) | 最高 | 调用 `Prod-Agent/music/music-agent` CLI |
+| 3.2 | Singer 适配器 (`adapters/singer-adapter.js`) | 高 | 调用 `Prod-Agent/singer/singer-agent` CLI |
 | 3.3 | Zhupu 适配器 (`adapters/zhupu-adapter.js`) | 中 | 调用 `zhupu-manager-agent/zhupu-manager-agent` CLI |
-| 3.4 | DAG 任务编排 (`scheduler/dag.js`) | 最高 | 顺序编排 (Lemong→Erhu)、并行、依赖管理 |
+| 3.4 | DAG 任务编排 (`scheduler/dag.js`) | 最高 | 顺序编排 (Music→Singer)、并行、依赖管理 |
 | 3.5 | 产物索引 (`products/index.js`) | 中 | 不存产物本身，持有路径映射 → `data/` 目录 |
 
-**验证标准**: 创建任务 "写一首关于夏天的歌" → Lemong 生成 → 返回 `data/Lemong-data/{歌名}/` 路径
+**验证标准**: 创建任务 "写一首关于夏天的歌" → Music 生成 → 返回 `data/Lemong-data/{歌名}/` 路径
 
 ---
 
@@ -108,10 +108,10 @@
 | 49 | 错误处理与重试机制 | 1.5 (核心内建) |
 | 50 | Node.js HTTP 服务实现 | 1.6 |
 | 51 | 4C4G 部署环境准备 | Phase 5 |
-| 52 | Coordinator ↔ Lemong 对接 | 3.1 |
+| 52 | Coordinator ↔ Music 对接 | 3.1 |
 | 53 | iLink-bot ↔ Coordinator 对接 | 6.1 |
 | 54 | 端到端验证 | 5.6 |
-| 55-59 | Erhu/Zhupu/通知/查询/帮助 | Phase 3 + Phase 6 |
+| 55-59 | Singer/Zhupu/通知/查询/帮助 | Phase 3 + Phase 6 |
 
 ---
 

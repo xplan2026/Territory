@@ -29,10 +29,10 @@ Updated: 2026-08-09
 | Agent | 目录 | 定位 | 触发方式 |
 |-------|------|------|----------|
 | **Coordinator-Agent** | `coordinator-agent/` | 统一调度层，意图解析 → 任务编排 → Agent 路由 | 接收用户指令（微信 / CLI / Admin-UI） |
-| **Xujie Writer Agent** | `xujie-writer-agent/` | 小说《幻觉》创作，项目基石 | 用户指令触发（手动续写、设定更新） |
-| **Zhupu Manager Agent** | `zhupu-manager-agent/` | 辅助小说创作，管理角色家族关系与一致性 | 跟随小说更新触发 / 用户独立操作 |
-| **Lemong Agent** | `lemong-agent/` | AI 原创歌曲创作，从小说提取灵感或独立创作 | 用户指令触发 |
-| **Erhu Agent** | `erhu-agent/` | 数字人歌手"二虎"的 MV 制作 | 用户指令触发（基于已有歌曲） |
+| **Writer Agent** | `Prod-Agent/writer/` | 小说《幻觉》创作，项目基石 | 用户指令触发（手动续写、设定更新） |
+| **Zhupu Manager Agent** | `Prod-Agent/zhupu-manager-agent/` | 辅助小说创作，管理角色家族关系与一致性 | 跟随小说更新触发 / 用户独立操作 |
+| **Music Agent** | `Prod-Agent/music/` | AI 原创歌曲创作，从小说提取灵感或独立创作 | 用户指令触发 |
+| **Singer Agent** | `Prod-Agent/singer/` | 数字人歌手"二虎"的 MV 制作 | 用户指令触发（基于已有歌曲） |
 
 ### 2.2 配套设施
 
@@ -56,15 +56,15 @@ Updated: 2026-08-09
 │   Coordinator-Agent   │  意图解析 + 任务编排 + Agent 路由
 └──────┬───────────────┘
        │
-       ├──────────────► Xujie Writer Agent ────► 《幻觉》小说章节
+       ├──────────────► Writer Agent ────► 《幻觉》小说章节
        │                      │
        │                      ▼
        │               Zhupu Manager Agent ──► 角色族谱数据
        │
-       ├──────────────► Lemong Agent ────────► 歌曲 MP3
+       ├──────────────► Music Agent ────────► 歌曲 MP3
        │                      │
        │                      ▼
-       │               Erhu Agent ───────────► 数字人 MV
+       │               Singer Agent ───────────► 数字人 MV
        │
        └──────────────► 产物索引 → Website 展示
 ```
@@ -79,19 +79,19 @@ Updated: 2026-08-09
 
 #### 小说创作流
 ```
-用户指令 → Coordinator → Xujie Writer: 续写下一章
+用户指令 → Coordinator → Writer: 续写下一章
                         → 完成后: 新角色 → Zhupu Manager: 更新族谱
 ```
 
 #### 从小说到歌曲流
 ```
-用户指令 → Coordinator → Lemong: 基于《幻觉》第X章主题创作歌曲
+用户指令 → Coordinator → Music: 基于《幻觉》第X章主题创作歌曲
                         → 完成后: 产物路径回写
 ```
 
 #### 歌曲到 MV 流
 ```
-用户指令 → Coordinator → Erhu: 将歌曲《XXX》升级为 MV
+用户指令 → Coordinator → Singer: 将歌曲《XXX》升级为 MV
                         → 完成后: MV 文件路径回写
 ```
 
@@ -122,12 +122,12 @@ Admin-UI 是工作室的**中央工作台**，不是被动监控面板。它应�
 
 ## 五、协作关系矩阵
 
-| | Xujie Writer | Zhupu Manager | Lemong | Erhu |
+| | Writer | Zhupu Manager | Music | Singer |
 |---|---|---|---|---|
-| **Xujie Writer** | — | 输出角色设定 → 族谱 | 输出章节灵感 → 歌曲 | — |
+| **Writer** | — | 输出角色设定 → 族谱 | 输出章节灵感 → 歌曲 | — |
 | **Zhupu Manager** | 一致性反馈 → 小说 | — | — | — |
-| **Lemong** | — | — | — | 输出歌曲 → MV |
-| **Erhu** | — | — | — | — |
+| **Music** | — | — | — | 输出歌曲 → MV |
+| **Singer** | — | — | — | — |
 
 ---
 
@@ -136,8 +136,8 @@ Admin-UI 是工作室的**中央工作台**，不是被动监控面板。它应�
 | 旧版描述 | 新版描述 | 变更原因 |
 |----------|----------|----------|
 | "4 个 Agent 相互协作" | "5 个 Agent（含 Coordinator）统一调度" | Coordinator 已部署上线 |
-| lemong/erhu "全自动/委托调用" | "用户指令触发" | 确保用户始终在回路中 |
+| music/singer "全自动/委托调用" | "用户指令触发" | 确保用户始终在回路中 |
 | Admin-UI = "数据中台 Dashboard" | "工作台（创作指令 + 产物管理 + AI 推广）" | 定位升级 |
 | zhupu = "通用族谱工具" | "辅助小说创作的角色族谱管理" | 聚焦核心场景 |
-| xujie = "设计阶段" | "项目基石，持续创作中" | 实际状态更新 |
+| writer = "设计阶段" | "项目基石，持续创作中" | 实际状态更新 |
 | 上级 = "老板/米丰" | "由 Coordinator 统一调度" | 架构调整 |

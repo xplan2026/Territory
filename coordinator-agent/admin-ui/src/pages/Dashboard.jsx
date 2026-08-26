@@ -168,12 +168,12 @@ export default function Dashboard() {
               <CardContent className="space-y-2.5 p-4">
                 <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                   <BookOpen className="h-3.5 w-3.5 text-indigo-400" />
-                  Xujie Writer ·《幻觉》
+                  Writer Writer ·《幻觉》
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <Stat label="章节" value={dataStats.xujie?.chapters} icon={TextQuote} />
-                  <Stat label="字数(万)" value={Math.round((dataStats.xujie?.words || 0) / 10000)} icon={TextQuote} />
-                  <Stat label="角色" value={dataStats.xujie?.characters} icon={UserRound} />
+                  <Stat label="章节" value={dataStats.writer?.chapters} icon={TextQuote} />
+                  <Stat label="字数(万)" value={Math.round((dataStats.writer?.words || 0) / 10000)} icon={TextQuote} />
+                  <Stat label="角色" value={dataStats.writer?.characters} icon={UserRound} />
                 </div>
               </CardContent>
             </Card>
@@ -181,12 +181,12 @@ export default function Dashboard() {
               <CardContent className="space-y-2.5 p-4">
                 <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                   <Music className="h-3.5 w-3.5 text-indigo-400" />
-                  Lemong · 歌曲
+                  Music · 歌曲
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <Stat label="歌曲" value={dataStats.lemong?.songs} icon={Music} />
-                  <Stat label="MP3" value={dataStats.lemong?.mp3s} icon={FileAudio} />
-                  <Stat label="歌词" value={dataStats.lemong?.lyricsFiles} icon={TextQuote} />
+                  <Stat label="歌曲" value={dataStats.music?.songs} icon={Music} />
+                  <Stat label="MP3" value={dataStats.music?.mp3s} icon={FileAudio} />
+                  <Stat label="歌词" value={dataStats.music?.lyricsFiles} icon={TextQuote} />
                 </div>
               </CardContent>
             </Card>
@@ -194,12 +194,12 @@ export default function Dashboard() {
               <CardContent className="space-y-2.5 p-4">
                 <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                   <Clapperboard className="h-3.5 w-3.5 text-indigo-400" />
-                  Erhu · MV
+                  Singer · MV
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <Stat label="MV" value={dataStats.erhu?.mvs} icon={Clapperboard} />
-                  <Stat label="视频" value={dataStats.erhu?.videos} icon={Clapperboard} />
-                  <Stat label="图片" value={dataStats.erhu?.images} icon={ImageIcon} />
+                  <Stat label="MV" value={dataStats.singer?.mvs} icon={Clapperboard} />
+                  <Stat label="视频" value={dataStats.singer?.videos} icon={Clapperboard} />
+                  <Stat label="图片" value={dataStats.singer?.images} icon={ImageIcon} />
                 </div>
               </CardContent>
             </Card>

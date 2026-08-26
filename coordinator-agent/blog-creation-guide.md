@@ -11,7 +11,7 @@
 | 方向 | 示例 |
 |------|------|
 | 项目定位/目标/规划 | 工作室架构演进、Roadmap 更新 |
-| Agent 设计目的与方案 | Erhu Agent 设计揭秘、Lemong 提示词工程 |
+| Agent 设计目的与方案 | Singer Agent 设计揭秘、Music 提示词工程 |
 | 子模块复用价值 | 族谱可视化方案、Markdown → 网站管线 |
 | 前沿技术可行性分析 | Voice Clone 接入评估、视频生成方案对比 |
 | Agent 协作流程 | 多 Agent 任务编排实践 |
@@ -24,7 +24,7 @@
 
 `{序号}-{slug}.md`，例如：
 - `01-mirage-studio-architecture.md`
-- `02-erhu-agent-mv-production.md`
+- `02-Prod-Agent/singer-mv-production.md`
 
 序号递增，slug 使用英文小写 + 连字符。
 

@@ -61,7 +61,7 @@ docs/standard/custom_nouns.md          ← 项目级权威源（最高信任度�
 
 ## 四、实施记录
 
-> 以下为 2026-07 在 Captain 生态中的实施记录。Captain 已于 2026-08-09 拆分，该实现随 Captain 归档。当前各 Agent 按相同机制在各自目录中实现 `GLOSSARY.md`（coordinator / xujie-writer / zhupu-manager / lemong / erhu / ambassador 已配齐）。
+> 以下为 2026-07 在 Captain 生态中的实施记录。Captain 已于 2026-08-09 拆分，该实现随 Captain 归档。当前各 Agent 按相同机制在各自目录中实现 `GLOSSARY.md`（coordinator / writer-writer / zhupu-manager / music / singer / ambassador 已配齐）。
 
 ### 4.1 创建的文件
 

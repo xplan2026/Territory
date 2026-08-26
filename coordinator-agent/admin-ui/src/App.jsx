@@ -3,10 +3,10 @@ import AppLayout from './components/layout/AppLayout';
 import Dashboard from './pages/Dashboard';
 import Chat from './pages/Chat';
 import Assets from './pages/Assets';
-import AgentXujie from './pages/AgentXujie';
+import AgentWriter from './pages/AgentWriter';
 import AgentZhupu from './pages/AgentZhupu';
-import AgentLemong from './pages/AgentLemong';
-import AgentErhu from './pages/AgentErhu';
+import AgentMusic from './pages/AgentMusic';
+import AgentSinger from './pages/AgentSinger';
 import AgentAmbassador from './pages/AgentAmbassador';
 import TaskOrchestra from './pages/TaskOrchestra';
 import AgentStatus from './pages/AgentStatus';
@@ -23,10 +23,10 @@ function App() {
         <Route path="chat" element={<Chat />} />
         <Route path="wechat" element={<WeChat />} />
         <Route path="assets" element={<Assets />} />
-        <Route path="xujie" element={<AgentXujie />} />
+        <Route path="writer" element={<AgentWriter />} />
         <Route path="zhupu" element={<AgentZhupu />} />
-        <Route path="lemong" element={<AgentLemong />} />
-        <Route path="erhu" element={<AgentErhu />} />
+        <Route path="music" element={<AgentMusic />} />
+        <Route path="singer" element={<AgentSinger />} />
         <Route path="ambassador" element={<AgentAmbassador />} />
         <Route path="tasks" element={<TaskOrchestra />} />
         <Route path="agents" element={<AgentStatus />} />

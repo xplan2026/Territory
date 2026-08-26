@@ -29,10 +29,10 @@ const NAV_SECTIONS = [
   {
     title: '创作 Agent',
     items: [
-      { to: '/xujie', label: 'Xujie Writer', icon: PenLine, desc: '小说创作' },
+      { to: '/writer', label: 'Writer', icon: PenLine, desc: '小说创作' },
       { to: '/zhupu', label: 'Zhupu 族谱', icon: Network, desc: '角色族谱' },
-      { to: '/lemong', label: 'Lemong', icon: Music, desc: '音乐创作' },
-      { to: '/erhu', label: 'Erhu 二虎', icon: Clapperboard, desc: 'MV 制作' },
+      { to: '/music', label: 'Music', icon: Music, desc: '音乐创作' },
+      { to: '/singer', label: 'Singer 二虎', icon: Clapperboard, desc: 'MV 制作' },
     ],
   },
   {
